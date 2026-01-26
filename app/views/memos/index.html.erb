@@ -1,0 +1,30 @@
+<h2>日付で絞り込み</h2>
+
+<ul>
+  <% @memos
+     .map { |m| m.created_at.to_date }
+     .uniq
+     .sort
+     .reverse
+     .each do |date| %>
+    <li>
+      <%= link_to date, by_date_memos_path(date: date) %>
+    </li>
+  <% end %>
+</ul>
+
+<h1>メモ一覧</h1>
+
+<%= link_to "新規作成", new_memo_path %>
+
+<ul>
+  <% @memos.each do |memo| %>
+    <li>
+    <strong><%= memo.title %></strong><br>
+    <%= memo.body %><br>
+    <%= link_to "編集", edit_memo_path(memo) %> |
+    <%= link_to "削除", memo_path(memo),
+    data: { turbo_method: :delete, turbo_confirm: "削除しますか？" } %>
+    </li>
+  <% end %>
+</ul>

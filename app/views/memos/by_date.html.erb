@@ -1,0 +1,16 @@
+<h1><%= params[:date] %> のメモ</h1>
+
+<%= link_to "一覧へ戻る", memos_path %>
+
+<ul>
+  <% if @memos.any? %>
+    <% @memos.each do |memo| %>
+      <li>
+        <strong><%= memo.title %></strong><br>
+        <%= memo.body %>
+      </li>
+    <% end %>
+  <% else %>
+    <li>この日のメモはありません</li>
+  <% end %>
+</ul>
